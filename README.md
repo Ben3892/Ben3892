@@ -32,7 +32,9 @@
 
 比较 **Forward KL 与 NTP 的领域能力差异**，设计领域条件目标路由，并从代理实验扩展到目标模型验证；进一步使用 1B Proxy 模型搜索 Top-k、Temperature 与损失权重等配置。
 
-[蒸馏目标设计与规模化验证](https://ben3892.github.io/portfolio/llm-distillation-objectives/)
+[蒸馏目标设计与规模化验证](https://ben3892.github.io/portfolio/llm-distillation-objectives/) · [源码与实验配置](https://github.com/Ben3892/domain_routing_distillation)
+
+公开代码提供 LM、KD、领域路由、匹配 KD 预算的混合/随机对照及 Top-k、温度和 token 级路由配置。CPU 合成 smoke 用于检查目标与路由行为；完整 GPU 复现还需训练数据、checkpoint 和环境接入。
 
 ### 数学与代码数据质量闭环
 
@@ -52,14 +54,14 @@
 
 `data_evaluation_loop`
 
-- **实现**：能力切片、`EvaluationResult`、`first_error` / `primary_error`、重复作答与正确性迁移；已接入 AIME 整数答案规范化、离线判分和 `pass@k`。
-- **验证范围**：fixture 检查接口与统计，过程错误来自显式标注；完整榜单结果需另行验证。
+- **实现**：能力切片、`EvaluationResult`、`first_error` / `primary_error`、重复作答与正确性迁移；支持 AIME 最终答案及原始响应提取、整数判分和 `pass@k`，并检查模型与金标的一致性。
+- **验证范围**：fixture 与 12 条公开 AIME 2024 模型响应回放用例覆盖提取、配对和统计；过程错误依赖显式标注，完整榜单结果需另行验证。另提供两组论文实验的启动与对照说明，完整训练复现仍需外部数据和模型产物。
 
 ### [最小预训练、SFT 与递归训练实验](https://github.com/Ben3892/nano_model_experiment_framework)
 
 `nano_model_experiment_framework`
 
-- **实现**：统一 PyTorch 与 Pai-Megatron-Patch 训练入口，支持带验证器的递归 SFT、A800 单卡/双卡 DP smoke 脚本及原生 Megatron checkpoint rollout。
+- **实现**：统一 PyTorch 与 Pai-Megatron-Patch 训练入口，支持带验证器的递归 SFT、A800 单卡/双卡 DP smoke 脚本及原生 Megatron checkpoint rollout；新增格式清单校验与单 rank 加载/生成验收入口。
 - **验证范围**：PyTorch CPU 合成实验已有记录，真实 A800 验收待完成；verl / OPD 为后续计划。
 
 ### [搜索 Agent 离线检索环境](https://github.com/Ben3892/search_agent_environment)
@@ -69,7 +71,7 @@
 - **实现**：BM25、Embedding/FAISS 与重排，提供 `/search`、`/search_chunks`、`/visit` 接口及部署说明。
 - **验证范围**：完整 GPU 链路需在目标环境验证。
 
-近期合并：[AIME 判分与 pass@k · 2026-11-20](https://github.com/Ben3892/data_evaluation_loop/pull/2) · [A800 验收脚本与 Megatron RSI 接入 · 2026-11-23](https://github.com/Ben3892/nano_model_experiment_framework/pull/2)。
+近期合并：[AIME 公开响应回放与契约校验 · 2026-11-25](https://github.com/Ben3892/data_evaluation_loop/pull/4) · [checkpoint 清单与 rollout 验收入口 · 2026-11-25](https://github.com/Ben3892/nano_model_experiment_framework/pull/3) · [领域路由实验启动器与对照配置 · 2026-11-26](https://github.com/Ben3892/domain_routing_distillation/pull/1)。
 
 ## ChatGPT 研究工具
 
