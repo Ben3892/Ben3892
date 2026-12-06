@@ -63,12 +63,13 @@
 - **实现**：能力切片、`EvaluationResult`、`first_error` / `primary_error`、重复作答与正确性迁移；支持 AIME 最终答案及原始响应提取、整数判分和 `pass@k`，并检查模型与金标的一致性。
 - **验证范围**：fixture 与 12 条公开 AIME 2024 模型响应回放用例覆盖提取、配对和统计；过程错误依赖显式标注，完整榜单结果需另行验证。另提供两组论文实验的启动与对照说明，完整训练复现仍需外部数据和模型产物。
 
-### [最小预训练、SFT 与递归训练实验](https://github.com/Ben3892/nano_model_experiment_framework)
+### [最小训练、递归 SFT 与实验记忆](https://github.com/Ben3892/nano_model_experiment_framework)
 
 `nano_model_experiment_framework`
 
-- **实现**：统一 PyTorch 与 Pai-Megatron-Patch 训练入口，支持带验证器的递归 SFT、A800 单卡/双卡 DP smoke 脚本及原生 Megatron checkpoint rollout；新增格式清单校验与单 rank 加载/生成验收入口。
-- **验证范围**：PyTorch CPU 合成实验已有记录，真实 A800 验收待完成；verl / OPD 为后续计划。
+- **实现**：PyTorch 与 Pai-Megatron-Patch 预训练/SFT、热启校验及递归 rollout；新增 Megatron Bridge 预训练、HF 权重导出与 verl GRPO 启动入口，并检查阶段间产物。
+- **实验记忆**：AutoResearch 用同 seed 的 replay 配比对照积累 SQLite 证据；按协议隔离历史实验，用旧结果调整候选顺序，再以目标实验核对预测。
+- **验证范围**：已有 CPU 合成实验与模拟 worker 契约测试；真实 Bridge 训练/导出、verl rollout/reward、A800 与完整 benchmark 仍待验收；OPD 尚未实现。
 
 ### [搜索 Agent 离线检索环境](https://github.com/Ben3892/search_agent_environment)
 
@@ -77,7 +78,7 @@
 - **实现**：BM25、Embedding/FAISS 与重排，提供 `/search`、`/search_chunks`、`/visit` 接口及部署说明。
 - **验证范围**：完整 GPU 链路需在目标环境验证。
 
-近期合并：[AIME 公开响应回放与契约校验 · 2026-11-25](https://github.com/Ben3892/data_evaluation_loop/pull/4) · [checkpoint 清单与 rollout 验收入口 · 2026-11-25](https://github.com/Ben3892/nano_model_experiment_framework/pull/3) · [领域路由实验启动器与对照配置 · 2026-11-26](https://github.com/Ben3892/domain_routing_distillation/pull/1)。
+近期合并：[Bridge 预训练、HF 导出与 verl GRPO 入口 · 2026-12-06](https://github.com/Ben3892/nano_model_experiment_framework/pull/6) · [跨实验记忆与预测核对 · 2026-12-04](https://github.com/Ben3892/nano_model_experiment_framework/pull/5) · [领域路由实验启动器与对照配置 · 2026-11-26](https://github.com/Ben3892/domain_routing_distillation/pull/1)。
 
 ## ChatGPT 研究工具
 
