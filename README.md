@@ -56,6 +56,12 @@
 
 ## 开源实现
 
+### [AgentProbe · 编程代理行为回放](https://ben3892.github.io/portfolio/agentprobe/)
+
+同样通过测试的两个代理，谁利用了等待时间？通过 **6 组成对实验**检查任务依赖、错误建议、越界修改、测试重试、授权与需求变更。可逐步回放工具调用，或导入自己的 JSONL 记录。内置 24 条轨迹来自脚本演示。
+
+[交互回放](https://ben3892.github.io/agentprobe/) · [源码与测试](https://ben3892.github.io/agentprobe/AgentProbe.zip)
+
 ### [题级评测与诊断闭环](https://github.com/Ben3892/data_evaluation_loop)
 
 `data_evaluation_loop`
