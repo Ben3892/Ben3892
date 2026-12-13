@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="148" viewBox="0 0 960 148" role="img" aria-labelledby="title desc">
+<title id="title">Ben (Jiangan) Yuan · Research &amp; Engineering Snapshot</title>
+<desc id="desc">100B MoE pre-training and post-training, 90+% offline distillation recovery, ~100B math/code token pipeline, and 5 public open-source repositories.</desc>
+<g font-family="-apple-system,BlinkMacSystemFont,Segoe UI,PingFang SC,Hiragino Sans GB,Microsoft YaHei,sans-serif">
+<rect x="0.5" y="6.5" width="227" height="135" rx="11" fill="#0d1117" stroke="#30363d"/>
+<rect x="16" y="20" width="26" height="4" rx="2" fill="#58a6ff"/>
+<text x="50" y="26" font-size="10" font-weight="600" letter-spacing="0.6" fill="#8b949e">MODEL &amp; TRAINING</text>
+<text x="16" y="70" font-size="28" font-weight="700" fill="#e6edf3">100B MoE</text>
+<text x="16" y="100" font-size="12.5" font-weight="600" fill="#e6edf3">预训练 · 中训练 · 后训练</text>
+<text x="16" y="122" font-size="11" fill="#8b949e">百度 AMU · 原搜索策略部</text>
+<rect x="244.5" y="6.5" width="227" height="135" rx="11" fill="#0d1117" stroke="#30363d"/>
+<rect x="260" y="20" width="26" height="4" rx="2" fill="#a371f7"/>
+<text x="294" y="26" font-size="10" font-weight="600" letter-spacing="0.6" fill="#8b949e">DISTILLATION</text>
+<text x="260" y="70" font-size="28" font-weight="700" fill="#e6edf3">90+%</text>
+<text x="260" y="100" font-size="12.5" font-weight="600" fill="#e6edf3">裁剪模型恢复 Teacher 能力</text>
+<text x="260" y="122" font-size="11" fill="#8b949e">Forward KL / NTP 领域路由</text>
+<rect x="488.5" y="6.5" width="227" height="135" rx="11" fill="#0d1117" stroke="#30363d"/>
+<rect x="504" y="20" width="26" height="4" rx="2" fill="#3fb950"/>
+<text x="538" y="26" font-size="10" font-weight="600" letter-spacing="0.6" fill="#8b949e">DATA PIPELINE</text>
+<text x="504" y="70" font-size="28" font-weight="700" fill="#e6edf3">~100B</text>
+<text x="504" y="100" font-size="12.5" font-weight="600" fill="#e6edf3">有效 Token 数学与代码数据</text>
+<text x="504" y="122" font-size="11" fill="#8b949e">合成 · 过滤 · 沙箱校验</text>
+<rect x="732.5" y="6.5" width="227" height="135" rx="11" fill="#0d1117" stroke="#30363d"/>
+<rect x="748" y="20" width="26" height="4" rx="2" fill="#d29922"/>
+<text x="782" y="26" font-size="10" font-weight="600" letter-spacing="0.6" fill="#8b949e">EVAL &amp; OPEN SOURCE</text>
+<text x="748" y="70" font-size="28" font-weight="700" fill="#e6edf3">5 Repos</text>
+<text x="748" y="100" font-size="12.5" font-weight="600" fill="#e6edf3">9 组 / 36 条 AgentProbe 轨迹</text>
+<text x="748" y="122" font-size="11" fill="#8b949e">题级归因 · 最小训练 · 检索</text>
+</g></svg>

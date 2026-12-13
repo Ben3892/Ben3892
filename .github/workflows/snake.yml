@@ -11,6 +11,8 @@ on:
       - README.md
       - .github/workflows/snake.yml
       - scripts/render_activity.py
+      - scripts/render_profile_boards.py
+      - scripts/render_repo_board.py
 
 permissions:
   contents: write
@@ -45,6 +47,18 @@ jobs:
               }
             }' > "$RUNNER_TEMP/contributions.json"
           python3 scripts/render_activity.py --input "$RUNNER_TEMP/contributions.json" --username "$PROFILE_USER"
+          python3 scripts/render_profile_boards.py --output-dir assets
+          gh api graphql -f login="$PROFILE_USER" -f query='
+            query($login: String!) {
+              user(login: $login) {
+                r0: repository(name: "AgentProbe") { name stargazerCount pushedAt primaryLanguage { name color } }
+                r1: repository(name: "data_evaluation_loop") { name stargazerCount pushedAt primaryLanguage { name color } }
+                r2: repository(name: "nano_model_experiment_framework") { name stargazerCount pushedAt primaryLanguage { name color } }
+                r3: repository(name: "domain_routing_distillation") { name stargazerCount pushedAt primaryLanguage { name color } }
+                r4: repository(name: "search_agent_environment") { name stargazerCount pushedAt primaryLanguage { name color } }
+              }
+            }' > "$RUNNER_TEMP/repos.json" || true
+          python3 scripts/render_repo_board.py --input "$RUNNER_TEMP/repos.json" --username "$PROFILE_USER" --output-dir assets
 
       - name: Generate light and dark SVG animations
         uses: Platane/snk/svg-only@v3
@@ -58,7 +72,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/github-activity*.svg assets/github-contribution-grid-snake*.svg
+          git add assets/github-activity*.svg assets/github-contribution-grid-snake*.svg assets/profile-overview*.svg assets/research-loop*.svg assets/repo-board*.svg
           if git diff --cached --quiet; then
             exit 0
           fi

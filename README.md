@@ -37,7 +37,17 @@
 > - **2026.02 — 至今 · 百度 AMU 团队（中训练与后训练）**：围绕 Mid-training、SFT 数据合成、CoT 质量与 Benchmark 错误归因，开展方案设计与可复盘的对照实验。
 > - **2025.08 — 2026.02 · 百度搜索策略部**：参与 **100B 级 MoE 搜索大模型**的预训练与中训练，聚焦蒸馏目标、数学与代码数据策略、评测归因及搜索 Agent 数据合成。
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/profile-overview-dark.svg" />
+  <img width="100%" alt="Ben (Jiangan) Yuan 核心研究与工程指标概览：100B MoE 训练、90+% 离线蒸馏恢复、~100B 数学与代码数据闭环、5 个公开仓库" src="assets/profile-overview.svg" />
+</picture>
+
 ## 研究与项目
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/research-loop-dark.svg" />
+  <img width="100%" alt="研究与工程可复盘实验闭环：数据合成与过滤、蒸馏与训练目标、评测归因与行为诊断" src="assets/research-loop.svg" />
+</picture>
 
 ### 蒸馏目标与监督信号选择
 
@@ -64,6 +74,12 @@
 → [项目详情 · 搜索 Agent 多跳推理数据合成](https://ben3892.github.io/portfolio/search-agent-data-synthesis/) &nbsp;·&nbsp; [配套离线检索环境 · `search_agent_environment`](https://github.com/Ben3892/search_agent_environment)
 
 ## 开源实现
+
+<!-- .github/workflows/snake.yml 每天同步公开仓库信息并更新此状态看板。 -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/repo-board-dark.svg" />
+  <img width="100%" alt="5 个公开仓库的核心聚焦、验证边界与同步状态看板" src="assets/repo-board.svg" />
+</picture>
 
 ### 编程代理行为回放 · [`AgentProbe`](https://github.com/Ben3892/AgentProbe)
 

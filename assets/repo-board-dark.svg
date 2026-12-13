@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="358" viewBox="0 0 960 358" role="img" aria-labelledby="title desc">
+<title id="title">Ben3892 Open-Source Verification Matrix</title>
+<desc id="desc">Public repositories with focus areas, verification boundaries, and synced GitHub metadata.</desc>
+<rect x="0.5" y="0.5" width="959" height="357" rx="12" fill="#0d1117" stroke="#30363d"/>
+<g font-family="-apple-system,BlinkMacSystemFont,Segoe UI,PingFang SC,Hiragino Sans GB,Microsoft YaHei,sans-serif">
+<text x="24" y="31" font-size="15.5" font-weight="600" fill="#e6edf3">Open-Source &amp; Verification Matrix · 开源状态看板</text>
+<text x="936" y="31" text-anchor="end" font-size="11.5" fill="#8b949e">5 Public Repos · Synced 2026-12-13</text>
+<rect x="1" y="48" width="958" height="34" fill="#161b22"/>
+<path d="M1 48H959" stroke="#21262d" fill="none"/>
+<path d="M1 82H959" stroke="#30363d" fill="none"/>
+<text x="24" y="69" font-size="10.5" font-weight="600" letter-spacing="0.5" fill="#8b949e">REPOSITORY</text>
+<text x="292" y="69" font-size="10.5" font-weight="600" letter-spacing="0.5" fill="#8b949e">CORE FOCUS</text>
+<text x="518" y="69" font-size="10.5" font-weight="600" letter-spacing="0.5" fill="#8b949e">VERIFICATION STATUS</text>
+<text x="792" y="69" font-size="10.5" font-weight="600" letter-spacing="0.5" fill="#8b949e">SYNCED METRICS</text>
+<text x="24" y="112.0" font-family="ui-monospace,SFMono-Regular,SF Mono,Menlo,Consolas,Liberation Mono,monospace" font-size="12" font-weight="600" fill="#58a6ff">AgentProbe</text>
+<text x="292" y="112.0" font-size="12" fill="#e6edf3">编程代理 9 组成对行为回放</text>
+<rect x="518" y="97.0" width="108" height="22" rx="11" fill="#12261e" stroke="#238636"/>
+<text x="572.0" y="111.5" text-anchor="middle" font-size="10.5" font-weight="600" fill="#3fb950">Interactive Demo</text>
+<rect x="634" y="97.0" width="70" height="22" rx="11" fill="#122c49" stroke="#1f6feb"/>
+<text x="669.0" y="111.5" text-anchor="middle" font-size="10.5" font-weight="600" fill="#58a6ff">36 Traces</text>
+<circle cx="797" cy="99.5" r="4" fill="#e34c26"/>
+<text x="807" y="103" font-size="11.5" font-weight="500" fill="#e6edf3">HTML</text>
+<text x="792" y="120" font-size="10.5" fill="#8b949e">Updated 2026-12-13</text>
+<rect x="1" y="132" width="958" height="48" fill="#131922"/>
+<path d="M24 132H936" stroke="#21262d" fill="none"/>
+<text x="24" y="160.0" font-family="ui-monospace,SFMono-Regular,SF Mono,Menlo,Consolas,Liberation Mono,monospace" font-size="12" font-weight="600" fill="#58a6ff">data_evaluation_loop</text>
+<text x="292" y="160.0" font-size="12" fill="#e6edf3">题级评测切片与 AIME 诊断</text>
+<rect x="518" y="145.0" width="82" height="22" rx="11" fill="#12261e" stroke="#238636"/>
+<text x="559.0" y="159.5" text-anchor="middle" font-size="10.5" font-weight="600" fill="#3fb950">AIME Replay</text>
+<rect x="608" y="145.0" width="61" height="22" rx="11" fill="#272115" stroke="#9e6a03"/>
+<text x="638.5" y="159.5" text-anchor="middle" font-size="10.5" font-weight="600" fill="#d29922">标注外置</text>
+<circle cx="797" cy="147.5" r="4" fill="#3572A5"/>
+<text x="807" y="151" font-size="11.5" font-weight="500" fill="#e6edf3">Python</text>
+<text x="792" y="168" font-size="10.5" fill="#8b949e">Updated 2026-11-28</text>
+<path d="M24 180H936" stroke="#21262d" fill="none"/>
+<text x="24" y="208.0" font-family="ui-monospace,SFMono-Regular,SF Mono,Menlo,Consolas,Liberation Mono,monospace" font-size="12" font-weight="600" fill="#58a6ff">nano_model_experiment_framework</text>
+<text x="292" y="208.0" font-size="12" fill="#e6edf3">最小训练 · 实验记忆 · GRPO</text>
+<rect x="518" y="193.0" width="102" height="22" rx="11" fill="#122c49" stroke="#1f6feb"/>
+<text x="569.0" y="207.5" text-anchor="middle" font-size="10.5" font-weight="600" fill="#58a6ff">CPU &amp; Contract</text>
+<rect x="628" y="193.0" width="109" height="22" rx="11" fill="#272115" stroke="#9e6a03"/>
+<text x="682.5" y="207.5" text-anchor="middle" font-size="10.5" font-weight="600" fill="#d29922">GPU / OPD 待验收</text>
+<circle cx="797" cy="195.5" r="4" fill="#3572A5"/>
+<text x="807" y="199" font-size="11.5" font-weight="500" fill="#e6edf3">Python</text>
+<text x="792" y="216" font-size="10.5" fill="#8b949e">Updated 2026-12-06</text>
+<rect x="1" y="228" width="958" height="48" fill="#131922"/>
+<path d="M24 228H936" stroke="#21262d" fill="none"/>
+<text x="24" y="256.0" font-family="ui-monospace,SFMono-Regular,SF Mono,Menlo,Consolas,Liberation Mono,monospace" font-size="12" font-weight="600" fill="#58a6ff">domain_routing_distillation</text>
+<text x="292" y="256.0" font-size="12" fill="#e6edf3">领域条件蒸馏路由与对照配置</text>
+<rect x="518" y="241.0" width="74" height="22" rx="11" fill="#122c49" stroke="#1f6feb"/>
+<text x="555.0" y="255.5" text-anchor="middle" font-size="10.5" font-weight="600" fill="#58a6ff">CPU Smoke</text>
+<rect x="600" y="241.0" width="76" height="22" rx="11" fill="#272115" stroke="#9e6a03"/>
+<text x="638.0" y="255.5" text-anchor="middle" font-size="10.5" font-weight="600" fill="#d29922">GPU 待复现</text>
+<circle cx="797" cy="243.5" r="4" fill="#3572A5"/>
+<text x="807" y="247" font-size="11.5" font-weight="500" fill="#e6edf3">Python</text>
+<text x="792" y="264" font-size="10.5" fill="#8b949e">Updated 2026-11-26</text>
+<path d="M24 276H936" stroke="#21262d" fill="none"/>
+<text x="24" y="304.0" font-family="ui-monospace,SFMono-Regular,SF Mono,Menlo,Consolas,Liberation Mono,monospace" font-size="12" font-weight="600" fill="#58a6ff">search_agent_environment</text>
+<text x="292" y="304.0" font-size="12" fill="#e6edf3">BM25 / FAISS / 重排离线检索</text>
+<rect x="518" y="289.0" width="71" height="22" rx="11" fill="#12261e" stroke="#238636"/>
+<text x="553.5" y="303.5" text-anchor="middle" font-size="10.5" font-weight="600" fill="#3fb950">API Ready</text>
+<rect x="597" y="289.0" width="76" height="22" rx="11" fill="#272115" stroke="#9e6a03"/>
+<text x="635.0" y="303.5" text-anchor="middle" font-size="10.5" font-weight="600" fill="#d29922">GPU 待验证</text>
+<circle cx="797" cy="291.5" r="4" fill="#3572A5"/>
+<text x="807" y="295" font-size="11.5" font-weight="500" fill="#e6edf3">Python</text>
+<text x="792" y="312" font-size="10.5" fill="#8b949e">Updated 2026-11-18</text>
+<path d="M1 324H959" stroke="#21262d" fill="none"/>
+<text x="24" y="345" font-size="10.5" fill="#8b949e">图例：绿色 = 已有回放/接口验证 · 蓝色 = CPU 合成/契约测试 · 琥珀色 = 目标 GPU / 外部依赖边界</text>
+<text x="936" y="345" text-anchor="end" font-size="10.5" fill="#8b949e">github.com/Ben3892</text>
+</g></svg>
