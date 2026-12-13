@@ -99,11 +99,11 @@
 
 面向小规模对照实验的训练与自动实验框架：打通 PyTorch 与 Pai-Megatron-Patch 预训练/SFT、热启校验与递归 Rollout，新增 Megatron Bridge 预训练、HF 权重导出与 verl GRPO 启动入口及阶段间产物检查。内置 AutoResearch 实验记忆模块，用同 Seed 的 Replay 配比对照在 SQLite 中积累证据，按协议隔离历史记录以调整候选排序，再以目标实验核对预测。
 
-<sub>验证边界：已完成 CPU 合成实验与模拟 Worker 契约测试；真实 Bridge 训练/导出、verl Rollout/Reward、A800 与完整 Benchmark 仍待目标环境验收，OPD 尚未实现。</sub>
+<sub>验证边界：已完成 CPU 合成实验与模拟 Worker 契约测试；真实 Bridge 训练/导出、verl Rollout/Reward、A800 与完整 Benchmark 仍待目标环境验收，本地 PyTorch 在线策略蒸馏（OPD）已通过 CPU 合成测试。学生先采样回复，冻结教师在同一轨迹上打分，只对回复与 EOS 计算正向 KL、反向 KL 或 JSD。 verl OPD 启动入口仅经模拟 worker 验证。</sub>
 
 ### 领域条件蒸馏路由配置 · [`domain_routing_distillation`](https://github.com/Ben3892/domain_routing_distillation)
 
-配套蒸馏目标研究的公开代码与实验启动器：提供 LM、KD、领域条件路由、匹配 KD 预算的混合/随机对照，以及 Top-k、Temperature 与 Token 级路由配置。
+配套蒸馏目标研究的公开代码与实验启动器：提供 LM、KD、领域条件路由、匹配 KD 预算的混合/随机对照，以及 Top-k、Temperature 与 Token 级路由配置。[缓存诊断脚本](https://github.com/Ben3892/domain_routing_distillation/blob/c66fc42235b32a24fba19b92c1fa4219d144a367/projects/run_experiment.py) 可直接读取教师 Top-k 缓存，统计原文 token 的覆盖率与概率质量。
 
 <sub>验证边界：已通过 CPU 合成 Smoke 检查目标与路由行为；完整 GPU 复现需另行接入训练数据、Checkpoint 与训练环境。</sub>
 
@@ -115,6 +115,7 @@
 
 ### 近期合并
 
+- `2026-12-13` · [PyTorch 在线策略蒸馏与稀疏 MoE](https://github.com/Ben3892/nano_model_experiment_framework/blob/a9c43405a2520ffdf31ec0d3228179145209c629/tests/test_opd.py)（CPU 合成测试覆盖稠密与 MoE 学生）
 - `2026-12-06` · [Bridge 预训练、HF 导出与 verl GRPO 入口](https://github.com/Ben3892/nano_model_experiment_framework/pull/6)（`nano_model_experiment_framework`）
 - `2026-12-04` · [跨实验记忆与预测核对](https://github.com/Ben3892/nano_model_experiment_framework/pull/5)（`nano_model_experiment_framework`）
 - `2026-11-26` · [领域路由实验启动器与对照配置](https://github.com/Ben3892/domain_routing_distillation/pull/1)（`domain_routing_distillation`）
