@@ -121,8 +121,9 @@
 
 ## ChatGPT 研究工具
 
-公开可用的 ChatGPT Skills，聚焦训练日志诊断与论文/代码架构梳理：
+我用这组 Skills 协调代码实现与验收、诊断训练结果，也用它们梳理论文与代码的对应关系。
 
+- **[pair-code · 双 Agent 编程与独立验收](https://github.com/Ben3892/Ben3892/tree/main/skills/pair-code)**　执行者把 A 送审后立即做 B，审查者独立验证 A，最后再联测整批改动。[查看协作规则](https://github.com/Ben3892/Ben3892/blob/main/skills/pair-code/SKILL.md) · [安装到 agy](https://github.com/Ben3892/Ben3892/tree/main/skills/pair-code#安装到-antigravity-cli)
 - **[大模型训练与 Case 分析](https://chatgpt.com/skills?skill_id=6b0934f8e364819187111fbff94f0f4b)**：上传训练日志或两组评测结果，先看指标变化，再并排比较同一题的多次作答——例如找出蒸馏后答对次数变少的题，定位模型提出正确候选、随后又改错的原句。
 - **[设计评审 · 一问一图](https://chatgpt.com/skills?skill_id=6b093aa3b11c8191bfd48908fa8f2a11)**：把论文、GitHub 仓库或设计文档中的关键问题画成图——例如用一条训练样本串起论文方法与仓库调用路径，每张图附对应章节或代码位置。
 
