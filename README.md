@@ -83,11 +83,11 @@
 
 ### 编程代理行为回放 · [`AgentProbe`](https://github.com/Ben3892/AgentProbe)
 
-面向编程与科研代理的可视化行为回放与诊断工具。通过 **9 组成对实验**覆盖任务依赖、代码复用、连续训练与实验归因等行为，支持逐步核对补丁、故障重试与匹配复跑结果，也可导入自定义 JSONL 记录分析。
+面向编程与科研代理的可视化行为回放与诊断工具。通过 **10 组成对实验**检查任务依赖、代码复用、连续训练与实验归因等行为。新增[反复修改诊断](https://ben3892.github.io/agentprobe/#oscillation)，逐步标出无证据反悔、无验证重写、修改振荡和正确解破坏。
 
 → [在线交互回放](https://ben3892.github.io/agentprobe/) &nbsp;·&nbsp; [项目说明](https://ben3892.github.io/portfolio/agentprobe/) &nbsp;·&nbsp; [源码与测试](https://github.com/Ben3892/AgentProbe)
 
-<sub>说明：内置 36 条轨迹来自脚本演示，支持本地导入真实运行记录。</sub>
+<sub>说明：内置 40 条轨迹来自脚本演示，支持本地导入真实运行记录。</sub>
 
 ### 题级评测与诊断闭环 · [`data_evaluation_loop`](https://github.com/Ben3892/data_evaluation_loop)
 
