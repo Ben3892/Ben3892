@@ -83,11 +83,11 @@
 
 ### 编程代理行为回放 · [`AgentProbe`](https://github.com/Ben3892/AgentProbe)
 
-面向编程与科研代理的可视化行为回放与诊断工具。通过 **10 组成对实验**检查任务依赖、代码复用、连续训练与实验归因等行为。新增[反复修改诊断](https://ben3892.github.io/agentprobe/#oscillation)，逐步标出无证据反悔、无验证重写、修改振荡和正确解破坏。
+面向编程与科研代理的可视化行为回放与诊断工具。源码提供 **12 组成对任务**，新增[双约束修复与测试完整性检查](https://github.com/Ben3892/AgentProbe/blob/91c7bcee78d5ae9876e140c8a0ad9eb604729667/agentprobe/multiturn.py)。这些任务检查任务依赖、代码复用、连续训练与实验归因等行为。新增[反复修改诊断](https://ben3892.github.io/agentprobe/#oscillation)，逐步标出无证据反悔、无验证重写、修改振荡和正确解破坏。
 
 → [在线交互回放](https://ben3892.github.io/agentprobe/) &nbsp;·&nbsp; [项目说明](https://ben3892.github.io/portfolio/agentprobe/) &nbsp;·&nbsp; [源码与测试](https://github.com/Ben3892/AgentProbe)
 
-<sub>说明：内置 40 条轨迹来自脚本演示，支持本地导入真实运行记录。</sub>
+<sub>说明：站内固定版回放含 10 组任务、40 条脚本轨迹，支持本地导入真实运行记录。</sub>
 
 ### 题级评测与诊断闭环 · [`data_evaluation_loop`](https://github.com/Ben3892/data_evaluation_loop)
 
@@ -97,7 +97,7 @@
 
 ### 最小训练、递归 SFT 与实验记忆 · [`nano_model_experiment_framework`](https://github.com/Ben3892/nano_model_experiment_framework)
 
-面向小规模对照实验的训练与自动实验框架：打通 PyTorch 与 Pai-Megatron-Patch 预训练/SFT、热启校验与递归 Rollout，新增 Megatron Bridge 预训练、HF 权重导出与 verl GRPO 启动入口及阶段间产物检查。内置 AutoResearch 实验记忆模块，用同 Seed 的 Replay 配比对照在 SQLite 中积累证据，按协议隔离历史记录以调整候选排序，再以目标实验核对预测。
+面向小规模对照实验的训练与自动实验框架：打通 PyTorch 与 Pai-Megatron-Patch 预训练/SFT、热启校验与递归 Rollout，新增 Megatron Bridge 预训练、HF 权重导出与 verl GRPO 启动入口及阶段间产物检查。内置 AutoResearch 实验记忆模块，用同 Seed 的 Replay 配比对照在 SQLite 中积累证据，按协议隔离历史记录以调整候选排序，再以目标实验核对预测。[HF 训练入口](https://github.com/Ben3892/nano_model_experiment_framework/blob/27d14c8f7e49bf88f311a9a5cea0eaf7232f617e/src/opd/run_opd.py) 支持教师与学生分设备运行，用无标签问题生成蒸馏轨迹，并可混入带答案的回放样本。
 
 <sub>验证边界：已完成 CPU 合成实验与模拟 Worker 契约测试；真实 Bridge 训练/导出、verl Rollout/Reward、A800 与完整 Benchmark 仍待目标环境验收，本地 PyTorch 在线策略蒸馏（OPD）已通过 CPU 合成测试。学生先采样回复，冻结教师在同一轨迹上打分，只对回复与 EOS 计算正向 KL、反向 KL 或 JSD。 verl OPD 启动入口仅经模拟 worker 验证。</sub>
 
@@ -115,6 +115,7 @@
 
 ### 近期合并
 
+- `2026-12-26` · [跨规模 OPD 与 HF 自训练实验入口](https://github.com/Ben3892/nano_model_experiment_framework/pull/7)（支持分块计算损失，GPU 显存与 GSM8K 效果待验收）
 - `2026-12-13` · [PyTorch 在线策略蒸馏与稀疏 MoE](https://github.com/Ben3892/nano_model_experiment_framework/blob/a9c43405a2520ffdf31ec0d3228179145209c629/tests/test_opd.py)（CPU 合成测试覆盖稠密与 MoE 学生）
 - `2026-12-06` · [Bridge 预训练、HF 导出与 verl GRPO 入口](https://github.com/Ben3892/nano_model_experiment_framework/pull/6)（`nano_model_experiment_framework`）
 - `2026-12-04` · [跨实验记忆与预测核对](https://github.com/Ben3892/nano_model_experiment_framework/pull/5)（`nano_model_experiment_framework`）
