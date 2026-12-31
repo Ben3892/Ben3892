@@ -1,4 +1,4 @@
-"""Render light and dark profile overview and research-loop SVG boards."""
+"""Render Chinese and English profile boards in both color schemes."""
 
 import argparse
 from html import escape
@@ -55,38 +55,38 @@ def _palette(dark):
     }
 
 
-def render_overview(dark):
+def render_overview(dark, english=False):
     p = _palette(dark)
     cards = [
         {
             "kicker": "MODEL & TRAINING",
             "metric": "100B MoE",
-            "title": "预训练 · 中训练 · 后训练",
-            "sub": "百度 AMU · 原搜索策略部",
+            "title": "Pretraining to post-training" if english else "预训练 · 中训练 · 后训练",
+            "sub": "Baidu AMU · Previously Search" if english else "百度 AMU · 原搜索策略部",
             "accent": p["blue"],
             "accent_bg": p["blue_bg"],
         },
         {
             "kicker": "DISTILLATION",
             "metric": "90+%",
-            "title": "裁剪模型恢复 Teacher 能力",
-            "sub": "Forward KL / NTP 领域路由",
+            "title": "Teacher performance retained" if english else "裁剪模型恢复 Teacher 能力",
+            "sub": "Distillation after pruning" if english else "Forward KL / NTP 领域路由",
             "accent": p["purple"],
             "accent_bg": p["purple_bg"],
         },
         {
             "kicker": "DATA PIPELINE",
             "metric": "~100B",
-            "title": "有效 Token 数学与代码数据",
-            "sub": "合成 · 过滤 · 沙箱校验",
+            "title": "Math and code tokens" if english else "有效 Token 数学与代码数据",
+            "sub": "Synthesis · Filtering · Testing" if english else "合成 · 过滤 · 沙箱校验",
             "accent": p["green"],
             "accent_bg": p["green_bg"],
         },
         {
             "kicker": "EVAL & OPEN SOURCE",
             "metric": "5 Repos",
-            "title": "9 组 / 36 条 AgentProbe 轨迹",
-            "sub": "题级归因 · 最小训练 · 检索",
+            "title": "12 AgentProbe task pairs" if english else "AgentProbe 12 组成对任务",
+            "sub": "Evaluation · Training · Retrieval" if english else "题级归因 · 最小训练 · 检索",
             "accent": p["amber"],
             "accent_bg": p["amber_bg"],
         },
@@ -123,17 +123,26 @@ def render_overview(dark):
     return "\n".join(svg)
 
 
-def render_research_loop(dark):
+def render_research_loop(dark, english=False):
     p = _palette(dark)
     width, height = 960, 304
+    heading = "Research workflow" if english else "Research & Engineering Loop · 可复盘实验闭环"
+    feedback = (
+        "Match token budgets · Filter traces · Retest past predictions"
+        if english else "闭环反哺：等 Token 对照 · 筛除电报体轨迹 · 跨实验记忆排序"
+    )
 
     stages = [
         {
             "num": "01",
-            "title": "数据合成与过滤",
+            "title": "Data synthesis and filtering" if english else "数据合成与过滤",
             "accent": p["green"],
             "accent_bg": p["green_bg"],
             "bullets": [
+                "Math and code data (~100B tokens)",
+                "Multi-hop search with entity graphs",
+                "Skill curricula and sandbox checks",
+            ] if english else [
                 "数学 / 代码闭环（~100B 级 Token）",
                 "Wikipedia + 实体图多跳搜索轨迹",
                 "原子能力课程数据与沙箱校验",
@@ -142,10 +151,14 @@ def render_research_loop(dark):
         },
         {
             "num": "02",
-            "title": "蒸馏与训练目标",
+            "title": "Training objectives" if english else "蒸馏与训练目标",
             "accent": p["blue"],
             "accent_bg": p["blue_bg"],
             "bullets": [
+                "Forward KL and domain routing",
+                "1B proxy tuning and cross-vocabulary KD",
+                "Recursive SFT · Megatron Bridge · verl",
+            ] if english else [
                 "Forward KL 恢复（90+%）与领域路由",
                 "1B Proxy 超参搜索 & 跨词表 MOPD",
                 "递归 SFT · Megatron Bridge · verl",
@@ -154,13 +167,17 @@ def render_research_loop(dark):
         },
         {
             "num": "03",
-            "title": "评测归因与行为诊断",
+            "title": "Evaluation and diagnosis" if english else "评测归因与行为诊断",
             "accent": p["purple"],
             "accent_bg": p["purple_bg"],
             "bullets": [
+                "First errors and pass@k by skill",
+                "Kimi K2.6 and K3 reasoning traces",
+                "AgentProbe · 12 task pairs",
+            ] if english else [
                 "题级切片、首错定位与 pass@k 迁移",
                 "多 Teacher 判分 & K2.6 / K3 轨迹",
-                "AgentProbe 9 组成对行为回放",
+                "AgentProbe 12 组成对任务",
             ],
             "repos": ["data_evaluation_loop", "AgentProbe"],
         },
@@ -181,7 +198,7 @@ def render_research_loop(dark):
         f'rx="12" fill="{p["bg"]}" stroke="{p["border"]}"/>',
         f'<g font-family="{FONT_FAMILY}">',
         f'<text x="24" y="31" font-size="15.5" font-weight="600" fill="{p["text"]}">'
-        'Research &amp; Engineering Loop · 可复盘实验闭环</text>',
+        f'{escape(heading)}</text>',
         f'<text x="936" y="31" text-anchor="end" font-size="11.5" fill="{p["muted"]}">'
         'Data Synthesis → Objective &amp; Training → Diagnosis → Iteration</text>',
         f'<path d="M24 44H936" stroke="{p["border_soft"]}" fill="none"/>',
@@ -252,7 +269,7 @@ def render_research_loop(dark):
         f'fill="{p["bg"]}" stroke="{p["border"]}"/>',
         f'<text x="480" y="{loop_y + 4}" text-anchor="middle" font-size="11" '
         f'font-weight="500" fill="{p["muted"]}">'
-        '闭环反哺：等 Token 对照 · 筛除电报体轨迹 · 跨实验记忆排序</text>',
+        f'{escape(feedback)}</text>',
         "</g></svg>\n",
     ])
     return "\n".join(svg)
@@ -263,14 +280,15 @@ def main():
     parser.add_argument("--output-dir", type=Path, default=Path("assets"))
     args = parser.parse_args()
     args.output_dir.mkdir(parents=True, exist_ok=True)
-    outputs = [
-        ("profile-overview.svg", render_overview(False)),
-        ("profile-overview-dark.svg", render_overview(True)),
-        ("research-loop.svg", render_research_loop(False)),
-        ("research-loop-dark.svg", render_research_loop(True)),
-    ]
-    for filename, content in outputs:
-        (args.output_dir / filename).write_text(content, encoding="utf-8")
+    for english, lang in [(False, ""), (True, "-en")]:
+        for dark, theme in [(False, ""), (True, "-dark")]:
+            suffix = f"{lang}{theme}.svg"
+            (args.output_dir / f"profile-overview{suffix}").write_text(
+                render_overview(dark, english), encoding="utf-8"
+            )
+            (args.output_dir / f"research-loop{suffix}").write_text(
+                render_research_loop(dark, english), encoding="utf-8"
+            )
 
 
 if __name__ == "__main__":

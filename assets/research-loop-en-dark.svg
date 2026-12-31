@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="304" viewBox="0 0 960 304" role="img" aria-labelledby="title desc">
+<title id="title">Research &amp; Engineering Closed Loop</title>
+<desc id="desc">Closed-loop workflow connecting data synthesis, distillation and training objectives, and problem-level evaluation and agent diagnosis.</desc>
+<defs>
+<marker id="arrow-fwd-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+<path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#6e7681"/>
+</marker>
+</defs>
+<rect x="0.5" y="0.5" width="959" height="303" rx="12" fill="#0d1117" stroke="#30363d"/>
+<g font-family="-apple-system,BlinkMacSystemFont,Segoe UI,PingFang SC,Hiragino Sans GB,Microsoft YaHei,sans-serif">
+<text x="24" y="31" font-size="15.5" font-weight="600" fill="#e6edf3">Research workflow</text>
+<text x="936" y="31" text-anchor="end" font-size="11.5" fill="#8b949e">Data Synthesis → Objective &amp; Training → Diagnosis → Iteration</text>
+<path d="M24 44H936" stroke="#21262d" fill="none"/>
+<rect x="24.5" y="58.5" width="279" height="177" rx="10" fill="#161b22" stroke="#30363d"/>
+<rect x="38" y="71" width="26" height="20" rx="6" fill="#12261e"/>
+<text x="51" y="85" text-anchor="middle" font-size="11" font-weight="700" fill="#3fb950">01</text>
+<text x="73" y="85.5" font-size="13.5" font-weight="600" fill="#e6edf3">Data synthesis and filtering</text>
+<path d="M38 101H290" stroke="#21262d" fill="none"/>
+<circle cx="43" cy="117" r="2.2" fill="#3fb950"/>
+<text x="52" y="121" font-size="11.5" fill="#e6edf3">Math and code data (~100B tokens)</text>
+<circle cx="43" cy="139" r="2.2" fill="#3fb950"/>
+<text x="52" y="143" font-size="11.5" fill="#e6edf3">Multi-hop search with entity graphs</text>
+<circle cx="43" cy="161" r="2.2" fill="#3fb950"/>
+<text x="52" y="165" font-size="11.5" fill="#e6edf3">Skill curricula and sandbox checks</text>
+<rect x="38" y="184" width="172" height="18" rx="5" fill="#21262d"/>
+<text x="46" y="196.5" font-family="ui-monospace,SFMono-Regular,SF Mono,Menlo,Consolas,Liberation Mono,monospace" font-size="10" fill="#c9d1d9">search_agent_environment</text>
+<path d="M309 147H335" stroke="#6e7681" stroke-width="1.6" fill="none" marker-end="url(#arrow-fwd-dark)"/>
+<rect x="340.5" y="58.5" width="279" height="177" rx="10" fill="#161b22" stroke="#30363d"/>
+<rect x="354" y="71" width="26" height="20" rx="6" fill="#122c49"/>
+<text x="367" y="85" text-anchor="middle" font-size="11" font-weight="700" fill="#58a6ff">02</text>
+<text x="389" y="85.5" font-size="13.5" font-weight="600" fill="#e6edf3">Training objectives</text>
+<path d="M354 101H606" stroke="#21262d" fill="none"/>
+<circle cx="359" cy="117" r="2.2" fill="#58a6ff"/>
+<text x="368" y="121" font-size="11.5" fill="#e6edf3">Forward KL and domain routing</text>
+<circle cx="359" cy="139" r="2.2" fill="#58a6ff"/>
+<text x="368" y="143" font-size="11.5" fill="#e6edf3">1B proxy tuning and cross-vocabulary KD</text>
+<circle cx="359" cy="161" r="2.2" fill="#58a6ff"/>
+<text x="368" y="165" font-size="11.5" fill="#e6edf3">Recursive SFT · Megatron Bridge · verl</text>
+<rect x="354" y="184" width="191" height="18" rx="5" fill="#21262d"/>
+<text x="362" y="196.5" font-family="ui-monospace,SFMono-Regular,SF Mono,Menlo,Consolas,Liberation Mono,monospace" font-size="10" fill="#c9d1d9">domain_routing_distillation</text>
+<rect x="354" y="206" width="216" height="18" rx="5" fill="#21262d"/>
+<text x="362" y="218.5" font-family="ui-monospace,SFMono-Regular,SF Mono,Menlo,Consolas,Liberation Mono,monospace" font-size="10" fill="#c9d1d9">nano_model_experiment_framework</text>
+<path d="M625 147H651" stroke="#6e7681" stroke-width="1.6" fill="none" marker-end="url(#arrow-fwd-dark)"/>
+<rect x="656.5" y="58.5" width="279" height="177" rx="10" fill="#161b22" stroke="#30363d"/>
+<rect x="670" y="71" width="26" height="20" rx="6" fill="#221933"/>
+<text x="683" y="85" text-anchor="middle" font-size="11" font-weight="700" fill="#a371f7">03</text>
+<text x="705" y="85.5" font-size="13.5" font-weight="600" fill="#e6edf3">Evaluation and diagnosis</text>
+<path d="M670 101H922" stroke="#21262d" fill="none"/>
+<circle cx="675" cy="117" r="2.2" fill="#a371f7"/>
+<text x="684" y="121" font-size="11.5" fill="#e6edf3">First errors and pass@k by skill</text>
+<circle cx="675" cy="139" r="2.2" fill="#a371f7"/>
+<text x="684" y="143" font-size="11.5" fill="#e6edf3">Kimi K2.6 and K3 reasoning traces</text>
+<circle cx="675" cy="161" r="2.2" fill="#a371f7"/>
+<text x="684" y="165" font-size="11.5" fill="#e6edf3">AgentProbe · 12 task pairs</text>
+<rect x="670" y="184" width="146" height="18" rx="5" fill="#21262d"/>
+<text x="678" y="196.5" font-family="ui-monospace,SFMono-Regular,SF Mono,Menlo,Consolas,Liberation Mono,monospace" font-size="10" fill="#c9d1d9">data_evaluation_loop</text>
+<rect x="670" y="206" width="92" height="18" rx="5" fill="#21262d"/>
+<text x="678" y="218.5" font-family="ui-monospace,SFMono-Regular,SF Mono,Menlo,Consolas,Liberation Mono,monospace" font-size="10" fill="#c9d1d9">AgentProbe</text>
+<path d="M796 238 V274 H164 V242" stroke="#6e7681" stroke-width="1.4" stroke-dasharray="4 4" fill="none" marker-end="url(#arrow-fwd-dark)"/>
+<path d="M480 274 V242" stroke="#6e7681" stroke-width="1.4" stroke-dasharray="4 4" fill="none" marker-end="url(#arrow-fwd-dark)"/>
+<rect x="268" y="262" width="424" height="24" rx="12" fill="#0d1117" stroke="#30363d"/>
+<text x="480" y="278" text-anchor="middle" font-size="11" font-weight="500" fill="#8b949e">Match token budgets · Filter traces · Retest past predictions</text>
+</g></svg>
