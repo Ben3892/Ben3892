@@ -2,6 +2,12 @@
 
 <h1>Ben (Jiangan) Yuan</h1>
 
+<p>
+  <a href="./README.md"><strong>中文</strong></a>
+  &nbsp;|&nbsp;
+  <a href="./README.en.md">English</a>
+</p>
+
 <p><strong>大模型预训练与中后训练 · 知识蒸馏 · 数据与评测 · Agent 行为诊断</strong></p>
 
 <p>

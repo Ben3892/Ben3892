@@ -1,4 +1,4 @@
-"""Render light and dark open-source repository status board SVGs."""
+"""Render Chinese and English repository status boards in both color schemes."""
 
 import argparse
 import json
@@ -27,35 +27,48 @@ LANGUAGE_COLORS = {
 REPOS = [
     {
         "name": "AgentProbe",
-        "focus": "编程代理 9 组成对行为回放",
-        "pills": [("Interactive Demo", "green"), ("36 Traces", "blue")],
+        "focus": "编程代理 12 组成对任务",
+        "focus_en": "12 pairs of agent tasks",
+        "pills": [("演示 10 组", "green"), ("40 条轨迹", "blue")],
         "default_lang": ("HTML", "#e34c26"),
     },
     {
         "name": "data_evaluation_loop",
         "focus": "题级评测切片与 AIME 诊断",
+        "focus_en": "Question-level AIME analysis",
         "pills": [("AIME Replay", "green"), ("标注外置", "amber")],
         "default_lang": ("Python", "#3572A5"),
     },
     {
         "name": "nano_model_experiment_framework",
         "focus": "最小训练 · 实验记忆 · GRPO",
-        "pills": [("CPU & Contract", "blue"), ("GPU / OPD 待验收", "amber")],
+        "focus_en": "Training, memory and GRPO",
+        "pills": [("CPU & Contract", "blue"), ("GPU 待验证", "amber")],
         "default_lang": ("Python", "#3572A5"),
     },
     {
         "name": "domain_routing_distillation",
         "focus": "领域条件蒸馏路由与对照配置",
+        "focus_en": "Domain routing and controls",
         "pills": [("CPU Smoke", "blue"), ("GPU 待复现", "amber")],
         "default_lang": ("Python", "#3572A5"),
     },
     {
         "name": "search_agent_environment",
         "focus": "BM25 / FAISS / 重排离线检索",
+        "focus_en": "BM25, FAISS and reranking",
         "pills": [("API Ready", "green"), ("GPU 待验证", "amber")],
         "default_lang": ("Python", "#3572A5"),
     },
 ]
+
+ENGLISH_LABELS = {
+    "演示 10 组": "10 demo pairs",
+    "40 条轨迹": "40 traces",
+    "标注外置": "External labels",
+    "GPU 待复现": "GPU rerun pending",
+    "GPU 待验证": "GPU tests pending",
+}
 
 
 def _palette(dark):
@@ -143,7 +156,7 @@ def _parse_repo_metrics(raw_data):
     return metrics
 
 
-def render(repo_metrics, username, dark, updated_date=None):
+def render(repo_metrics, username, dark, updated_date=None, english=False):
     p = _palette(dark)
     width = 960
     row_h = 48
@@ -159,6 +172,11 @@ def render(repo_metrics, username, dark, updated_date=None):
     if total_stars >= 10:
         right_summary += f" · ★ {total_stars:,}"
     right_summary += f" · Synced {date_label}"
+    heading = "Open-source projects" if english else "Open-Source & Verification Matrix · 开源状态看板"
+    legend = (
+        "Green marks replays or APIs · Blue marks scripted or CPU tests · Amber marks pending validation"
+        if english else "图例：绿色 = 已有回放/接口验证 · 蓝色 = CPU 合成/契约测试 · 琥珀色 = 目标 GPU / 外部依赖边界"
+    )
 
     svg = [
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" '
@@ -169,7 +187,7 @@ def render(repo_metrics, username, dark, updated_date=None):
         f'rx="12" fill="{p["bg"]}" stroke="{p["border"]}"/>',
         f'<g font-family="{FONT_FAMILY}">',
         f'<text x="24" y="31" font-size="15.5" font-weight="600" fill="{p["text"]}">'
-        'Open-Source &amp; Verification Matrix · 开源状态看板</text>',
+        f'{escape(heading)}</text>',
         f'<text x="936" y="31" text-anchor="end" font-size="11.5" fill="{p["muted"]}">'
         f'{escape(right_summary)}</text>',
         f'<rect x="1" y="48" width="{width - 2}" height="34" fill="{p["header_bg"]}"/>',
@@ -205,7 +223,7 @@ def render(repo_metrics, username, dark, updated_date=None):
         )
         svg.append(
             f'<text x="292" y="{mid_y:.1f}" font-size="12" fill="{p["text"]}">'
-            f'{escape(repo["focus"])}</text>'
+            f'{escape(repo["focus_en" if english else "focus"])}</text>'
         )
 
         # Status pills
@@ -213,6 +231,8 @@ def render(repo_metrics, username, dark, updated_date=None):
         pill_h = 22
         pill_y = ry + (row_h - pill_h) / 2
         for label, tone in repo["pills"]:
+            if english:
+                label = ENGLISH_LABELS.get(label, label)
             bg_c, text_c, stroke_c = p["pills"][tone]
             pw = round(_estimate_text_width(label, 10.5) + 18)
             svg.extend([
@@ -258,7 +278,7 @@ def render(repo_metrics, username, dark, updated_date=None):
     svg.extend([
         f'<path d="M1 {footer_y}H{width - 1}" stroke="{p["border_soft"]}" fill="none"/>',
         f'<text x="24" y="{footer_y + 21}" font-size="10.5" fill="{p["muted"]}">'
-        '图例：绿色 = 已有回放/接口验证 · 蓝色 = CPU 合成/契约测试 · 琥珀色 = 目标 GPU / 外部依赖边界</text>',
+        f'{escape(legend)}</text>',
         f'<text x="936" y="{footer_y + 21}" text-anchor="end" font-size="10.5" '
         f'fill="{p["muted"]}">github.com/{escape(username)}</text>',
         "</g></svg>\n",
@@ -282,11 +302,12 @@ def main():
             raw_data = None
     repo_metrics = _parse_repo_metrics(raw_data)
     args.output_dir.mkdir(parents=True, exist_ok=True)
-    for dark, filename in [(False, "repo-board.svg"), (True, "repo-board-dark.svg")]:
-        (args.output_dir / filename).write_text(
-            render(repo_metrics, args.username, dark, updated_date=args.date),
-            encoding="utf-8",
-        )
+    for english, lang in [(False, ""), (True, "-en")]:
+        for dark, theme in [(False, ""), (True, "-dark")]:
+            (args.output_dir / f"repo-board{lang}{theme}.svg").write_text(
+                render(repo_metrics, args.username, dark, updated_date=args.date, english=english),
+                encoding="utf-8",
+            )
 
 
 if __name__ == "__main__":
